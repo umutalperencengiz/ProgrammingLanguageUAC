@@ -1,0 +1,33 @@
+Report: 
+Your report should include; 
+(1) Description of the rules which you designed (in your own words)
+	a-)First of all UAC  stands for Umut Alperen Cengiz.
+	b-) : it means end of the statements,expressions, assignment and so on.
+	c-)yazzz is the function for printing. Rule of yazzz is yazzz expr : it only prints  decimal numbers.
+	d-)çıkış is the function for ending program. Rule of çıkış is çıkış :   
+	e-)To assign a decimal value you have to use only one character like (a,b,c,d, etc.) then you have to use '=' symbol then the decimal number.
+	For example, a = 10 :
+	f-)you can use arithmetic operations (+,-,/,*) like other languages. a = 10 + 50*5 : is okay and when we print the value, we will see the correct value 260.
+	g-)şayet is the conditional statement . you can use şayet like şayet expr ? statement : (şayet a<b ve b >c ?  d = c: )
+	h-)şayet and son_seçenek is connected each other. You cannot use son_seçenek without şayet. you should use like şayet a<30 ? b = 30/a son_seçenek b = a/30 : 
+	i-)çalıştır is a like while loop but it has no break statement. When the condition would be false it would automatically stop. You can use çalıştır like çalıştır a < b yada b < d ? c = d + 10 :
+	j-)ve and yada equals to AND, and OR in C.
+	NOTES:
+	1-> In my language space ,tab or newline characters are not important .I showed in example.UAC.
+	2-> If you see a syntax error please control your code .
+	3-> I made some print to see whether my syntax work perfectly or not. You can see when you run example.UAC .
+(2) Details of your grammar in BNF or EBNF notation, 
+	a-)In my yacc code you can see the detailed BNF.
+(3) Code descriptions, 
+	a-) I did give the description of my code at (1) with example .
+***IMPORTANT(4) The content of mpl.l, mpl.y files and an example myprog.mpl file, 
+		a-) in my file 
+		mpl.l = UAC.l 
+		mpl.y = UAC.y
+		myprog.mpl = example.UAC 
+		
+(5) Any explanation which clarifies that you made your assignment with your own effort
+	a-) I did change classical if-else ,if , and while condition syntax . (while expr ? statement :)
+	b-) I did change ; to : because I use ; several times in and I hate to use ;  .Therefore, I change ; to : .
+	c-) I used quite different syntax name like şayet, yazzz,çalıştır and so on. 
+

@@ -1,0 +1,24 @@
+a = 10:					
+b = 20:
+şayet a < b ve a > b? c = a + b :		
+yazzz c :
+yazzz a + c*b:				
+şayet a > c ? d = c + b :
+son_seçenek d = c - b:
+çalıştır c < d ? 
+d = c + 10 :
+çalıştır a < b ve b < d ? 
+c = d + 10 :
+şayet a<30 ? 
+b = 30/a 
+
+
+:
+son_seçenek b = a/30 : 
+şayet 10 > 20 
+
+?
+
+e = c +d 
+
+:
