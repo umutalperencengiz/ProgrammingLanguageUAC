@@ -1212,7 +1212,7 @@ yyreduce:
 
   case 3: /* beginning: exit_command ':'  */
 #line 30 "UAC.y"
-                                                                { exit(WEXITED);}
+                                                                { exit(0);}
 #line 1217 "y.tab.c"
     break;
 
@@ -1242,7 +1242,7 @@ yyreduce:
 
   case 9: /* beginning: beginning exit_command ':'  */
 #line 36 "UAC.y"
-                                                                        {exit(WEXITED);}
+                                                                        {exit(0);}
 #line 1247 "y.tab.c"
     break;
 

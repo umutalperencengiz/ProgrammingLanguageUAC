@@ -1,0 +1,8 @@
+# Build output
+uac
+uac.exe
+*.exe
+smoke.UAC
+
+# Node
+node_modules/

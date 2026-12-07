@@ -1,0 +1,42 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  interpreter:
+    name: Browser interpreter tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run Node tests
+        run: node --test tests/uac.test.js
+
+  original-parser:
+    name: Original flex/bison build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install flex, bison and gcc
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes flex bison gcc
+      - name: Build
+        run: |
+          flex UAC.l
+          bison -d UAC.y
+          gcc -O2 -Wall lex.yy.c y.tab.c -o uac
+      - name: Smoke test
+        run: |
+          printf 'a = 10:\nyazzz a + 24:\nçıkış:\n' > smoke.UAC
+          output="$(./uac < smoke.UAC)"
+          printf 'output: %s\n' "$output"
+          test "$output" = "34"

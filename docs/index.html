@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAC — a tiny language you can read out loud</title>
+  <meta name="description" content="UAC is a small programming language built with flex and bison. Write it in the browser, or build programs with Scratch-style blocks that generate UAC code." />
+  <meta name="theme-color" content="#070a0f" />
+  <meta property="og:title" content="UAC — a tiny language you can read out loud" />
+  <meta property="og:description" content="Turkish keywords, single-letter variables, one colon. Try the code playground or the block builder." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070a0f'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%2335d0a5'%3EU%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/site.css?v=1" />
+  <link rel="stylesheet" href="static/uac.css?v=1" />
+  <script src="static/site.js?v=1" defer></script>
+  <script src="static/uac.js?v=1" defer></script>
+  <script src="static/playground.js?v=1" defer></script>
+  <script src="static/blocks.js?v=1" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/overview">
+        <span class="brand-mark"></span>
+        <span class="brand-text">uac<b>&nbsp;lab</b></span>
+      </a>
+      <nav class="topnav" role="tablist" aria-label="Sections">
+        <a role="tab" id="tab-overview" data-view="overview" href="#/overview" aria-controls="view-overview" aria-selected="true">Overview</a>
+        <a role="tab" id="tab-playground" data-view="playground" href="#/playground" aria-controls="view-playground" aria-selected="false">Code</a>
+        <a role="tab" id="tab-blocks" data-view="blocks" href="#/blocks" aria-controls="view-blocks" aria-selected="false">Blocks</a>
+        <a role="tab" id="tab-grammar" data-view="grammar" href="#/grammar" aria-controls="view-grammar" aria-selected="false">Grammar</a>
+        <a role="tab" id="tab-reference" data-view="reference" href="#/reference" aria-controls="view-reference" aria-selected="false">Reference</a>
+        <a role="tab" id="tab-about" data-view="about" href="#/about" aria-controls="view-about" aria-selected="false">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- ================================================================ OVERVIEW -->
+    <section class="view" id="view-overview" data-view="overview" role="tabpanel" aria-labelledby="tab-overview">
+
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>a tiny language · lex + yacc</p>
+          <h1>UAC — a language you can <em>read out loud.</em></h1>
+          <p class="lede">
+            UAC is a small imperative language from a compilers assignment: a
+            <strong>flex scanner</strong>, a <strong>bison grammar</strong> and a C program that evaluates
+            as it parses. Its keywords are Turkish, its variables are single letters, and every
+            statement ends with a colon.
+          </p>
+          <p class="lede">
+            Write it in the browser, or build the same program with <strong>Scratch-style blocks</strong>
+            and watch the UAC appear. No install, no server.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#/playground">Open the playground</a>
+            <a class="btn" href="#/blocks">Build with blocks</a>
+            <a class="btn" href="#/grammar">Read the grammar</a>
+          </div>
+          <div class="chips">
+            <span class="chip">lex + yacc</span>
+            <span class="chip">52 variables</span>
+            <span class="chip">Turkish keywords</span>
+            <span class="chip">runs in your browser</span>
+          </div>
+        </div>
+
+        <figure class="hero-figure terminal" aria-label="A short UAC program and its output">
+          <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <em>example.UAC</em>
+          </div>
+          <pre class="terminal-code"><span class="tok-id">a</span> <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">:</span>
+<span class="tok-id">b</span> <span class="tok-op">=</span> <span class="tok-num">20</span><span class="tok-op">:</span>
+<span class="tok-id">c</span> <span class="tok-op">=</span> <span class="tok-id">a</span> <span class="tok-op">+</span> <span class="tok-id">b</span><span class="tok-op">:</span>
+<span class="tok-kw">yazzz</span> <span class="tok-id">c</span><span class="tok-op">:</span></pre>
+          <div class="terminal-out"><span>run</span><b>30</b><span style="margin-left:auto">one colon per line</span></div>
+        </figure>
+      </div>
+
+      <section class="stats-strip" aria-label="Language in numbers">
+        <div class="stat-card">
+          <b>52</b>
+          <span>variables, <code>A–Z</code> and <code>a–z</code></span>
+          <small>each one starts at 0 · UAC is case-sensitive</small>
+        </div>
+        <div class="stat-card">
+          <b>7</b>
+          <span>Turkish keywords</span>
+          <small>yazzz · şayet · son_seçenek · çalıştır · ve · yada · çıkış</small>
+        </div>
+        <div class="stat-card">
+          <b>4</b>
+          <span>statement forms</span>
+          <small>assign, print, if/else, while — plus exit</small>
+        </div>
+        <div class="stat-card">
+          <b>1<em>:</em></b>
+          <span>terminator for everything</span>
+          <small>no semicolons · whitespace is ignored</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Seven words, one colon</h2>
+            <p>
+              The vocabulary is small enough to hold in your head. The names are Turkish on purpose:
+              the assignment asked for a syntax that did not look like C.
+            </p>
+          </div>
+          <span class="badge">7 keywords</span>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="card">
+            <h3><code>yazzz</code> — print</h3>
+            <p>Evaluates an expression and prints it as a decimal number.</p>
+            <pre><span class="tok-kw">yazzz</span> a + <span class="tok-num">5</span><span class="tok-op">:</span></pre>
+          </div>
+          <div class="card">
+            <h3><code>şayet</code> / <code>son_seçenek</code> — if / else</h3>
+            <p>The condition goes before <code>?</code>; the branch ends with <code>:</code>, then the optional else.</p>
+            <pre><span class="tok-kw">şayet</span> a &lt; b ? { c = <span class="tok-num">1</span>: } :</pre>
+          </div>
+          <div class="card">
+            <h3><code>çalıştır</code> — while</h3>
+            <p>Repeats the body while the comparison is true. There is no <code>break</code>; make the condition change.</p>
+            <pre><span class="tok-kw">çalıştır</span> i &lt; <span class="tok-num">5</span> ? { i = i + <span class="tok-num">1</span>: } :</pre>
+          </div>
+          <div class="card">
+            <h3><code>ve</code> / <code>yada</code> — and / or</h3>
+            <p>Combine comparisons. <code>ve</code> binds tighter than <code>yada</code> in the browser lab.</p>
+            <pre><span class="tok-kw">şayet</span> a &lt; b <span class="tok-kw">ve</span> b &gt; <span class="tok-num">0</span> ? { yazzz <span class="tok-num">1</span>: } :</pre>
+          </div>
+          <div class="card">
+            <h3><code>çıkış</code> — exit</h3>
+            <p>Stops the program immediately. Anything after it is not executed.</p>
+            <pre><span class="tok-kw">yazzz</span> <span class="tok-num">1</span><span class="tok-op">:</span>
+<span class="tok-kw">çıkış</span><span class="tok-op">:</span></pre>
+          </div>
+          <div class="card">
+            <h3><code>:</code> — the full stop</h3>
+            <p>Assignments, prints and branches all end with a colon. Whitespace and newlines mean nothing.</p>
+            <pre><span class="tok-id">a</span> <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">:</span> <span class="tok-kw">yazzz</span> <span class="tok-id">a</span><span class="tok-op">:</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>From text to a running program</h2>
+            <p>
+              The original project uses the classic compiler pipeline. The browser lab keeps the
+              same grammar and replaces the C actions with an interpreter.
+            </p>
+          </div>
+          <span class="badge">source → tokens → tree → values</span>
+        </div>
+
+        <div class="flow">
+          <div class="flow-node"><span class="n">01</span><b>source.UAC</b><span>UTF-8 text, Turkish keywords, single-letter names.</span></div>
+          <div class="flow-node"><span class="n">02</span><b>flex scanner</b><span><code>UAC.l</code> turns the text into tokens and numbers.</span></div>
+          <div class="flow-node"><span class="n">03</span><b>bison parser</b><span><code>UAC.y</code> matches the grammar and runs actions.</span></div>
+          <div class="flow-node"><span class="n">04</span><b>semantic action</b><span>In the original, each action updates a 52-slot array or prints.</span></div>
+          <div class="flow-node"><span class="n">05</span><b>output</b><span><code>yazzz</code> writes decimal numbers, one per line.</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Two ways in</h2>
+            <p>Type the language directly, or arrange blocks and let the site write the UAC for you.</p>
+          </div>
+        </div>
+        <div class="grid grid--2">
+          <a class="pcard" href="#/playground" style="--card-accent: var(--accent)">
+            <span class="glyph">01</span>
+            <h3>Code playground</h3>
+            <p style="margin:0;color:var(--muted);font-size:13px">A real editor with line numbers, examples, a variable inspector and an execution trace.</p>
+            <div class="pmetric">type <b>UAC</b> · run with <b>Ctrl ↵</b></div>
+          </a>
+          <a class="pcard" href="#/blocks" style="--card-accent: var(--amber)">
+            <span class="glyph">02</span>
+            <h3>Block builder</h3>
+            <p style="margin:0;color:var(--muted);font-size:13px">Drag or tap blocks into a program. Nest loops and branches. The generated UAC updates live.</p>
+            <div class="pmetric">Scratch-style <b>logic</b> · real <b>UAC</b></div>
+          </a>
+        </div>
+
+        <div class="callout">
+          <div>
+            <h3>What is original, and what this site adds</h3>
+            <p>
+              The checked-in <code>UAC.y</code> is a parser demonstration: it prints “if worked”
+              and “while worked”, runs every branch body once without testing the condition, never
+              repeats a loop, and its comparison actions are inverted. This site keeps that grammar
+              as the reference and adds a JavaScript execution layer that chooses branches and
+              repeats loops.
+            </p>
+            <p>
+              The Grammar tab shows the original rules, every quirk, and the exact browser extensions:
+              <code>{ }</code> blocks, <code>//</code> comments, chained conditions and a step limit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Pager">
+        <span></span>
+        <a class="next" href="#/playground"><small>NEXT</small><b>Code playground →</b></a>
+      </nav>
+    </section>
+
+    <!-- ============================================================== PLAYGROUND -->
+    <section class="view" id="view-playground" data-view="playground" role="tabpanel" aria-labelledby="tab-playground" hidden>
+      <div class="view-head">
+        <div class="crumbs"><a href="#/overview">Overview</a><span>/</span><span>Playground</span></div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>editor · interpreter · trace</p>
+        <h1>Write a line. <em>End it with a colon.</em></h1>
+        <p class="lede">
+          This is UAC with execution semantics. Edit the program, press <strong>Run</strong>, and watch
+          the output, the 52 variables and the statement trace update together.
+        </p>
+      </div>
+
+      <div class="examples" id="examples" aria-label="Example programs">
+        <button type="button" data-example="count" aria-pressed="true">count to 5</button>
+        <button type="button" data-example="factorial" aria-pressed="false">factorial</button>
+        <button type="button" data-example="ifelse" aria-pressed="false">if / else</button>
+        <button type="button" data-example="andor" aria-pressed="false">ve / yada</button>
+        <button type="button" data-example="arithmetic" aria-pressed="false">arithmetic</button>
+        <button type="button" data-example="exit" aria-pressed="false">çıkış</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="editor-card">
+          <div class="editor-head">
+            <span class="file">source.uac</span>
+            <span class="status" id="code-status">ready</span>
+          </div>
+          <div class="editor-shell">
+            <pre class="gutter" id="code-gutter" aria-hidden="true">1
+2
+3
+4
+5</pre>
+            <textarea class="code-input" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="UAC source code">i = 0:
+çalıştır i < 5 ? {
+  i = i + 1:
+  yazzz i:
+} :</textarea>
+          </div>
+          <div class="editor-foot">
+            <button class="btn btn--primary btn--sm" type="button" id="run-code">▶ Run</button>
+            <button class="btn btn--sm" type="button" id="reset-code">Reset</button>
+            <span class="run-meta">
+              <span>steps <b id="steps">0</b></span>
+              <span>iterations <b id="iterations">0</b></span>
+              <span>touched <b id="touched">–</b></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="run-stack">
+          <div class="panel">
+            <div class="panel-head"><span>output</span><span id="output-count">—</span></div>
+            <div class="console" id="console" aria-live="polite"></div>
+            <div class="error-box" id="error-box" hidden></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span>variables</span><span>A–Z · a–z</span></div>
+            <div class="var-grid" id="vars"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span>trace</span><span>last 120</span></div>
+            <div class="trace-list" id="trace"></div>
+            <div class="trace-more" id="trace-more" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Rules the lab enforces</h3>
+          <p>
+            Numbers are integers and division truncates toward zero. An unset variable is <code>0</code>.
+            A missing colon, an unknown character or a division by zero is reported with its line and
+            column. Loops stop after <strong>100,000 steps</strong> so an accidental infinite loop cannot
+            lock the tab. <code>Ctrl</code>+<code>Enter</code> (or <code>Cmd</code>+<code>Enter</code>) runs.
+          </p>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="Pager">
+        <a href="#/overview"><small>PREVIOUS</small><b>Overview</b></a>
+        <a class="next" href="#/blocks"><small>NEXT</small><b>Block builder →</b></a>
+      </nav>
+    </section>
+
+    <!-- ================================================================== BLOCKS -->
+    <section class="view" id="view-blocks" data-view="blocks" role="tabpanel" aria-labelledby="tab-blocks" hidden>
+      <div class="view-head">
+        <div class="crumbs"><a href="#/overview">Overview</a><span>/</span><span>Blocks</span></div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>visual editor · generated UAC</p>
+        <h1>Think in blocks. <em>Ship UAC.</em></h1>
+        <p class="lede">
+          Drag a block from the palette into the program — or tap it, then tap the stack where it
+          should go. Branches and loops contain their own stacks. The code on the right is real UAC,
+          and it runs through the same interpreter as the playground.
+        </p>
+      </div>
+
+      <div class="blocks-layout">
+        <aside class="palette" id="palette" aria-label="Block palette">
+          <div class="palette-group">
+            <h4>values</h4>
+            <button class="palette-item" type="button" draggable="true" data-block="set" style="--blk: var(--blue)"><span class="dot"></span>set [a] to [10]</button>
+            <button class="palette-item" type="button" draggable="true" data-block="say" style="--blk: var(--accent)"><span class="dot"></span>say [a + 1]</button>
+          </div>
+          <div class="palette-group">
+            <h4>control</h4>
+            <button class="palette-item" type="button" draggable="true" data-block="if" style="--blk: var(--amber)"><span class="dot"></span>if [a &lt; b] then / else</button>
+            <button class="palette-item" type="button" draggable="true" data-block="while" style="--blk: var(--violet)"><span class="dot"></span>while [a &lt; b]</button>
+            <button class="palette-item" type="button" draggable="true" data-block="exit" style="--blk: var(--danger)"><span class="dot"></span>çıkış</button>
+          </div>
+          <p class="palette-hint">Desktop: drag. Touch: tap a block, then tap a stack. Use ↑ ↓ to reorder, × to delete.</p>
+        </aside>
+
+        <div class="workspace">
+          <div class="workspace-head">
+            <span class="where">adding to <b id="active-target">main program</b></span>
+            <span class="spacer"></span>
+            <button class="btn btn--sm" type="button" id="demo-blocks">Demo</button>
+            <button class="btn btn--sm" type="button" id="clear-blocks">Clear</button>
+          </div>
+          <div class="block-list" id="block-root" data-path="root" aria-label="Main program"></div>
+        </div>
+
+        <aside class="preview">
+          <div class="panel">
+            <div class="panel-head">
+              <span>generated UAC</span>
+              <span class="spacer"></span>
+              <button class="btn btn--sm" type="button" id="copy-blocks">Copy</button>
+            </div>
+            <pre class="code-preview" id="block-code">i = 0:
+çalıştır i &lt; 3 ? {
+  i = i + 1:
+  yazzz i:
+} :</pre>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span>output</span><span class="status" id="block-status">ready</span></div>
+            <div class="block-out" id="block-output" aria-live="polite"></div>
+            <div class="error-box" id="block-error" hidden></div>
+            <div class="editor-foot">
+              <button class="btn btn--primary btn--sm" type="button" id="run-blocks">▶ Run blocks</button>
+              <span class="run-meta"><span>steps <b id="block-steps">0</b></span></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Why the generated code has braces</h3>
+          <p>
+            The original grammar allows exactly one statement in a branch or loop body. A block
+            program needs several, so the browser dialect uses <code>{ }</code> around a body and keeps
+            the original closing colon: <code>çalıştır i &lt; 5 ? { … } :</code>. Everything else — the
+            keywords, single-letter names, expression precedence and the final <code>:</code> — is UAC.
+          </p>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="Pager">
+        <a href="#/playground"><small>PREVIOUS</small><b>Code playground</b></a>
+        <a class="next" href="#/grammar"><small>NEXT</small><b>The grammar →</b></a>
+      </nav>
+    </section>
+
+    <!-- ================================================================= GRAMMAR -->
+    <section class="view" id="view-grammar" data-view="grammar" role="tabpanel" aria-labelledby="tab-grammar" hidden>
+      <div class="view-head">
+        <div class="crumbs"><a href="#/overview">Overview</a><span>/</span><span>Grammar</span></div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>the lexer · the parser · the honest bits</p>
+        <h1>A scanner, a grammar, <em>and a few surprises.</em></h1>
+        <p class="lede">
+          The project is 25 lines of flex, 97 lines of yacc and a C program. This page shows the real
+          rules, then separates what the original parser <em>does</em> from what the browser lab
+          <em>executes</em>.
+        </p>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>The scanner in one table</h2>
+            <p>Each rule returns one token. Keywords are matched before the single-letter identifier rule.</p>
+          </div>
+          <span class="badge">UAC.l</span>
+        </div>
+        <p class="table-hint">↔ swipe sideways to see every column</p>
+        <div class="table-wrap">
+          <table class="results-table kw-table">
+            <thead><tr><th>lexeme</th><th>token</th><th>meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>yazzz</code></td><td class="num">print</td><td>print the next expression as a decimal</td></tr>
+              <tr><td><code>çıkış</code></td><td class="num">exit_command</td><td>stop the program</td></tr>
+              <tr><td><code>şayet</code></td><td class="num">If</td><td>start a conditional</td></tr>
+              <tr><td><code>son_seçenek</code></td><td class="num">Else</td><td>the alternative branch</td></tr>
+              <tr><td><code>çalıştır</code></td><td class="num">While</td><td>start a loop</td></tr>
+              <tr><td><code>ve</code></td><td class="num">AND</td><td>both comparisons must hold</td></tr>
+              <tr><td><code>yada</code></td><td class="num">OR</td><td>either comparison may hold</td></tr>
+              <tr><td><code>[a-zA-Z]</code></td><td class="num">identifier</td><td>one of the 52 variables</td></tr>
+              <tr><td><code>[0-9]+</code></td><td class="num">number</td><td>a non-negative integer literal</td></tr>
+              <tr><td><code>- + * / = &lt; &gt; : ?</code></td><td class="num">single char</td><td>operator, comparison or terminator</td></tr>
+              <tr><td>space, tab, newline</td><td class="num">—</td><td>ignored</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>The grammar</h2>
+            <p>
+              This is the shape of <code>UAC.y</code>, with the original single-statement branches.
+              The browser lab adds <code>{ }</code> so a branch can hold several statements.
+            </p>
+          </div>
+          <span class="badge">BNF</span>
+        </div>
+        <pre><span class="tok-com">// the original grammar, simplified to its structure</span>
+beginning  : assignment <span class="tok-op">:</span>
+           | exit_command <span class="tok-op">:</span>
+           | print expr <span class="tok-op">:</span>
+           | beginning assignment <span class="tok-op">:</span>
+           | beginning if_else
+           | beginning while
+           | beginning print expr <span class="tok-op">:</span>
+           | beginning exit_command <span class="tok-op">:</span>
+           ;
+
+if_else    : If condition <span class="tok-op">?</span> statement <span class="tok-op">:</span>
+           | If condition <span class="tok-op">?</span> statement <span class="tok-op">:</span> Else statement <span class="tok-op">:</span>
+           | If logicops <span class="tok-op">?</span> statement <span class="tok-op">:</span>
+           | If logicops <span class="tok-op">?</span> statement <span class="tok-op">:</span> Else statement <span class="tok-op">:</span>
+           ;
+
+while      : While condition <span class="tok-op">?</span> statement <span class="tok-op">:</span>
+           | While logicops <span class="tok-op">?</span> statement <span class="tok-op">:</span>
+           ;
+
+logicops   : condition AND condition
+           | condition OR condition
+           ;
+
+condition  : expr <span class="tok-op">&lt;</span> expr
+           | expr <span class="tok-op">&gt;</span> expr
+           ;
+
+expr       : term
+           | expr <span class="tok-op">+</span> expr | expr <span class="tok-op">-</span> expr
+           | expr <span class="tok-op">*</span> expr | expr <span class="tok-op">/</span> expr
+           ;
+
+term       : number
+           | identifier
+           ;</pre>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Precedence</h2>
+            <p>The yacc file declares two levels. The browser lab follows the same arithmetic order.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead><tr><th>level</th><th>operators</th><th>associativity</th><th>example</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1 · tightest</td><td class="num">* /</td><td>left</td><td><code>2 + 3 * 4 = 14</code></td></tr>
+              <tr><td class="num">2</td><td class="num">+ -</td><td>left</td><td><code>10 - 3 - 2 = 5</code></td></tr>
+              <tr><td class="num">3</td><td class="num">&lt; &gt;</td><td>—</td><td><code>a &lt; b</code></td></tr>
+              <tr><td class="num">4</td><td class="num">ve</td><td>left</td><td><code>a &lt; b ve b &lt; c</code></td></tr>
+              <tr><td class="num">5 · loosest</td><td class="num">yada</td><td>left</td><td><code>a &lt; b yada c &gt; 0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>What the original grammar actually does</h2>
+            <p>
+              These are not guesses; they are the actions in <code>UAC.y</code>. The lab keeps the
+              syntax and changes the semantics so the demos can run.
+            </p>
+          </div>
+          <span class="badge">read the source</span>
+        </div>
+        <div class="grid grid--2">
+          <div class="quirk">
+            <h3>Comparisons are inverted</h3>
+            <p>The action for <code>&lt;</code> computes <code>$1 &gt; $3</code>, and vice versa. The value is stored, but no branch ever consults it.</p>
+            <pre>condition : expr '&lt;' expr { $$ = $1 &gt; $3 ; }
+          | expr '&gt;' expr { $$ = $1 &lt; $3 ; }</pre>
+          </div>
+          <div class="quirk">
+            <h3>if and else are not chosen</h3>
+            <p>The action prints a debug line and discards the condition. Both branch statements still run once, in source order, because their own actions fire while parsing.</p>
+            <pre>if_else : If condition '?' statement ':'
+        { printf("if worked\n"); }</pre>
+          </div>
+          <div class="quirk">
+            <h3>while runs once</h3>
+            <p>It prints <code>while worked</code> and returns. The body is executed once; the condition is never re-tested.</p>
+            <pre>while : While condition '?' statement ':'
+      { printf("while worked\n"); }</pre>
+          </div>
+          <div class="quirk">
+            <h3>ve / yada only parse</h3>
+            <p>The logic operators are reduced and print a marker. Their result is not used to choose a branch.</p>
+            <pre>logicops : condition AND condition { printf("and worked\n"); }
+         | condition OR condition  { printf("or worked\n"); }</pre>
+          </div>
+          <div class="quirk">
+            <h3>One statement per branch</h3>
+            <p><code>statement</code> is an assignment or an arithmetic expression. There is no statement list inside an if or while.</p>
+            <pre>statement : expr '+' expr { $$ = $1 + $3; }
+          | assignment    { $$ = $1; }</pre>
+          </div>
+          <div class="quirk">
+            <h3>The build needed one fix</h3>
+            <p><code>exit(WEXITED)</code> needs <code>&lt;sys/wait.h&gt;</code>, which is POSIX-only. This checkout uses <code>exit(0)</code> — the same normal exit — so it builds on Windows and Linux.</p>
+            <pre>exit_command ':' { exit(0); }</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>What the browser lab adds</h2>
+            <p>Every extension is visible in the generated code, so there is no hidden dialect.</p>
+          </div>
+          <span class="badge">lab dialect</span>
+        </div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead><tr><th>feature</th><th>original</th><th>browser lab</th></tr></thead>
+            <tbody>
+              <tr><td>branch / loop execution</td><td>every branch body runs once, unconditionally; loops never repeat</td><td class="best">chooses a branch and repeats loops while the condition holds</td></tr>
+              <tr><td>statements per body</td><td>one</td><td><code>{ statement* }</code></td></tr>
+              <tr><td><code>ve</code> / <code>yada</code></td><td>parsed, not evaluated</td><td>short-circuit, chainable</td></tr>
+              <tr><td>comparisons</td><td>inverted action</td><td>natural <code>&lt;</code> and <code>&gt;</code></td></tr>
+              <tr><td>comments</td><td>none</td><td><code>//</code> to end of line</td></tr>
+              <tr><td>errors</td><td>a bison message</td><td>line, column and a hint</td></tr>
+              <tr><td>infinite loops</td><td>the process hangs</td><td>stopped at 100,000 steps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Build the original</h2>
+            <p>With flex, bison and a C compiler. The generated files are checked in as well, but the source is the truth.</p>
+          </div>
+          <span class="badge">flex · bison · gcc</span>
+        </div>
+        <pre>flex UAC.l
+bison -d UAC.y
+gcc lex.yy.c y.tab.c -o uac
+
+./uac &lt; example.UAC</pre>
+        <p class="demo-note">
+          The C binary implements the original actions, so its output includes the debug markers
+          (“if worked”, “while worked”). The browser demos above are the executable version of the
+          intended language.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Pager">
+        <a href="#/blocks"><small>PREVIOUS</small><b>Block builder</b></a>
+        <a class="next" href="#/reference"><small>NEXT</small><b>Reference →</b></a>
+      </nav>
+    </section>
+
+    <!-- =============================================================== REFERENCE -->
+    <section class="view" id="view-reference" data-view="reference" role="tabpanel" aria-labelledby="tab-reference" hidden>
+      <div class="view-head">
+        <div class="crumbs"><a href="#/overview">Overview</a><span>/</span><span>Reference</span></div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>the whole language · one page</p>
+        <h1>Everything UAC can say.</h1>
+        <p class="lede">
+          Seven keywords, four statement forms, four arithmetic operators, two comparisons and 52
+          variables. If it is not on this page, the language does not have it.
+        </p>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><div><h2>Keywords</h2><p>All keywords are reserved and case-sensitive.</p></div><span class="badge">7</span></div>
+        <div class="table-wrap">
+          <table class="results-table kw-table">
+            <thead><tr><th>keyword</th><th>role</th><th>example</th></tr></thead>
+            <tbody>
+              <tr><td><code>yazzz</code></td><td>print</td><td><code>yazzz a + 1:</code></td></tr>
+              <tr><td><code>şayet</code></td><td>if</td><td><code>şayet a &lt; b ? { … } :</code></td></tr>
+              <tr><td><code>son_seçenek</code></td><td>else</td><td><code>… : son_seçenek { … } :</code></td></tr>
+              <tr><td><code>çalıştır</code></td><td>while</td><td><code>çalıştır a &lt; 5 ? { … } :</code></td></tr>
+              <tr><td><code>ve</code></td><td>and</td><td><code>a &lt; b ve c &gt; 0</code></td></tr>
+              <tr><td><code>yada</code></td><td>or</td><td><code>a &lt; b yada c &gt; 0</code></td></tr>
+              <tr><td><code>çıkış</code></td><td>exit</td><td><code>çıkış:</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2>Syntax patterns</h2><p>Copy these. The colon is never optional in the lab dialect.</p></div></div>
+        <div class="grid grid--2">
+          <div class="card syntax-card">
+            <h3>Assignment</h3>
+            <p class="why">One letter on the left, an expression on the right.</p>
+            <pre>a = 10:
+b = a * 3 + 1:</pre>
+          </div>
+          <div class="card syntax-card">
+            <h3>Print</h3>
+            <p class="why">Prints a decimal number, one per line.</p>
+            <pre>yazzz b:
+yazzz a + b:</pre>
+          </div>
+          <div class="card syntax-card">
+            <h3>If / else</h3>
+            <p class="why">The colon closes the then-branch; the second colon closes the else.</p>
+            <pre>şayet a &lt; b ? {
+  yazzz 1:
+} : son_seçenek {
+  yazzz 0:
+} :</pre>
+          </div>
+          <div class="card syntax-card">
+            <h3>While</h3>
+            <p class="why">Change something in the body or the loop never ends.</p>
+            <pre>i = 0:
+çalıştır i &lt; 5 ? {
+  i = i + 1:
+  yazzz i:
+} :</pre>
+          </div>
+          <div class="card syntax-card">
+            <h3>Short form</h3>
+            <p class="why">The original one-statement branch still works.</p>
+            <pre>şayet a &lt; b ? c = 1 : son_seçenek c = 0 :
+yazzz c:</pre>
+          </div>
+          <div class="card syntax-card">
+            <h3>Exit</h3>
+            <p class="why">Stops immediately; later statements are skipped.</p>
+            <pre>yazzz 1:
+çıkış:
+yazzz 2:</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2>Operators</h2><p>No equality, no parentheses, no unary minus.</p></div></div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead><tr><th>operator</th><th>meaning</th><th>precedence</th><th>note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">* /</td><td>multiply, integer divide</td><td>1</td><td>division truncates toward zero</td></tr>
+              <tr><td class="num">+ -</td><td>add, subtract</td><td>2</td><td>left associative</td></tr>
+              <tr><td class="num">&lt; &gt;</td><td>less than, greater than</td><td>3</td><td>the only comparisons</td></tr>
+              <tr><td class="num">ve</td><td>and</td><td>4</td><td>short-circuits</td></tr>
+              <tr><td class="num">yada</td><td>or</td><td>5</td><td>short-circuits</td></tr>
+              <tr><td class="num">=</td><td>assignment</td><td>—</td><td>not a comparison</td></tr>
+              <tr><td class="num">:</td><td>terminator</td><td>—</td><td>ends every statement and branch</td></tr>
+              <tr><td class="num">?</td><td>branch marker</td><td>—</td><td>follows a şayet or çalıştır condition</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2>Worked examples</h2><p>Each program is runnable in the playground; the output is what the lab prints.</p></div><span class="badge">verified</span></div>
+        <p class="table-hint">↔ swipe sideways to see every column</p>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead><tr><th>program</th><th>output</th><th>what it shows</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="wrap"><code>a = 10: b = 20: yazzz a + b * 2:</code></td>
+                <td class="num best">50</td>
+                <td>precedence: <code>*</code> before <code>+</code></td>
+              </tr>
+              <tr>
+                <td class="wrap"><code>a = 7: b = 12: şayet a &lt; b ? { yazzz 1: } : son_seçenek { yazzz 0: } :</code></td>
+                <td class="num best">1</td>
+                <td>the then-branch runs</td>
+              </tr>
+              <tr>
+                <td class="wrap"><code>i = 0: çalıştır i &lt; 5 ? { i = i + 1: yazzz i: } :</code></td>
+                <td class="num best">1 2 3 4 5</td>
+                <td>a loop with two statements in the body</td>
+              </tr>
+              <tr>
+                <td class="wrap"><code>n = 5: f = 1: çalıştır 1 &lt; n ? { f = f * n: n = n - 1: } : yazzz f:</code></td>
+                <td class="num best">120</td>
+                <td>factorial with one variable pair</td>
+              </tr>
+              <tr>
+                <td class="wrap"><code>yazzz 1: çıkış: yazzz 2:</code></td>
+                <td class="num best">1</td>
+                <td><code>çıkış</code> stops the program</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2>Limits, on purpose</h2><p>These are language constraints, not missing UI features.</p></div></div>
+        <div class="grid grid--2">
+          <div class="card">
+            <h3>Names are one letter</h3>
+            <p><code>total</code> is not a variable; it is six identifiers in a row. Use <code>t</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Integers only</h3>
+            <p>There are no strings, floats, arrays or input. Print is decimal only.</p>
+          </div>
+          <div class="card">
+            <h3>No <code>==</code></h3>
+            <p>Conditions compare with <code>&lt;</code> and <code>&gt;</code>. Equality is not in the grammar.</p>
+          </div>
+          <div class="card">
+            <h3>No functions</h3>
+            <p>A program is a sequence of statements. Reuse means writing another loop.</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Pager">
+        <a href="#/grammar"><small>PREVIOUS</small><b>The grammar</b></a>
+        <a class="next" href="#/about"><small>NEXT</small><b>About the project →</b></a>
+      </nav>
+    </section>
+
+    <!-- =================================================================== ABOUT -->
+    <section class="view" id="view-about" data-view="about" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <div class="view-head">
+        <div class="crumbs"><a href="#/overview">Overview</a><span>/</span><span>About</span></div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>the project behind the language</p>
+        <h1>Three letters, <em>one assignment.</em></h1>
+        <p class="lede">
+          UAC stands for <strong>Umut Alperen Cengiz</strong>. It began as a compiler-construction
+          assignment: design a small language, write its rules, and implement the scanner and parser
+          with lex and yacc.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <section class="section">
+            <div class="section-head"><div><h2>What was built</h2></div></div>
+            <ul class="about-list">
+              <li><b>A scanner</b> in <code>UAC.l</code> that recognises Turkish keywords, single-letter identifiers, integers and the punctuation.</li>
+              <li><b>A grammar</b> in <code>UAC.y</code> with precedence for <code>* /</code> over <code>+ -</code>, if/else, while and boolean connectives.</li>
+              <li><b>A semantics</b> held in a 52-slot C array, indexed by letter: uppercase 0–25, lowercase 26–51, all starting at zero.</li>
+              <li><b>A report</b> that explains the rules, the BNF and the design decisions — including replacing <code>;</code> with <code>:</code> and using Turkish names on purpose.</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <div class="section-head"><div><h2>What this site adds</h2></div></div>
+            <ul class="about-list">
+              <li><b>A real interpreter</b> for the intended semantics, so branches are chosen and loops actually repeat.</li>
+              <li><b>A code playground</b> with a variable inspector and a statement trace — useful for seeing what a loop actually does.</li>
+              <li><b>A block editor</b> that compiles Scratch-style stacks to UAC, for people who would rather arrange logic than type it.</li>
+              <li><b>Tests and CI</b> for the interpreter, plus a portable build fix for the original C parser.</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3>Stack</h3>
+            <p style="margin-bottom:8px">Original: <b style="color:var(--text)">flex, bison, C</b>.</p>
+            <p style="margin-bottom:8px">This site: <b style="color:var(--text)">plain HTML, CSS and JavaScript</b> — no framework, no build step.</p>
+            <p style="margin-bottom:0">The interpreter is shared by the playground and the block builder, so both run the same language.</p>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <h3>Source</h3>
+            <p>The original files are still in the repository: <code>UAC.l</code>, <code>UAC.y</code>, <code>example.UAC</code> and the report.</p>
+            <div class="link-row">
+              <a class="btn btn--sm" href="https://github.com/umutalperencengiz/ProgrammingLanguageUAC" rel="noreferrer">GitHub repo</a>
+              <a class="btn btn--sm" href="https://github.com/umutalperencengiz/ProgrammingLanguageUAC/blob/main/ReportOfTheProject(readMe)" rel="noreferrer">The report</a>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <h3>Honest scope</h3>
+            <p style="margin-bottom:0">This is a teaching language, not a production runtime. It has no keyboard input, no strings and no error recovery beyond stopping at the first bad token. The value is in the grammar and in seeing the pipeline work.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Try the two ends</h3>
+          <p>
+            Read the original <a href="#/grammar">grammar</a> to see how little code a language can be,
+            then <a href="#/playground">run a program</a> to see the same rules produce values. If you
+            are teaching, the block builder is the on-ramp; the code editor is the next step.
+          </p>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="Pager">
+        <a href="#/reference"><small>PREVIOUS</small><b>Reference</b></a>
+        <span></span>
+      </nav>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>UAC · a tiny language from a lex/yacc assignment. Built with plain HTML, CSS and JavaScript.</span>
+      <span><a href="https://github.com/umutalperencengiz/ProgrammingLanguageUAC">source</a> · <a href="#/playground">playground</a> · <a href="#/blocks">blocks</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

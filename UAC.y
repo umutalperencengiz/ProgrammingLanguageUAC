@@ -27,13 +27,13 @@ void updateValues(char icon,int val);
 %%
 // descriptions							//actions
 beginning: assignment ':'					{;}
-	 | exit_command ':'					{ exit(WEXITED);}
+	 | exit_command ':'					{ exit(0);}
 	 | print expr ':'					{printf("%d\n",$2);}
 	 | beginning assignment ':'					{;}
 	 | beginning if_else
 	 | beginning while  						{;}
 	 | beginning print expr ':'					{printf("%d\n",$3);}
-	 | beginning exit_command ':'					{exit(WEXITED);}
+	 | beginning exit_command ':'					{exit(0);}
 	 ;
 while	   :While condition '?' statement ':'			{printf("while worked\n");}
 	   |While logicops  '?' statement ':'			{printf("while worked\n");}
